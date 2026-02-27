@@ -1,0 +1,341 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --primary-green: #28a745; /* Verde vibrante */
+    --dark-green: #1e7e34;   /* Verde más oscuro */
+    --light-green: #d4edda;  /* Verde claro */
+    --blockchain-blue: #007bff; /* Azul para tecnología blockchain */
+    --dark-blue: #0056b3;    /* Azul más oscuro */
+    --text-color-dark: #343a40; /* Texto oscuro */
+    --text-color-light: #6c757d; /* Texto claro/secundario */
+    --background-light: #f8f9fa; /* Fondo claro */
+    --background-dark: #212529; /* Fondo oscuro para secciones */
+    --accent-yellow: #ffc107; /* Acento para CTAs */
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background: linear-gradient(135deg, #e0f7fa, #c8e6c9, #a5d6a7); /* Base suave de cielo y naturaleza */
+    background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at top left, rgba(165,214,167,0.3) 0%, transparent 40%),
+                      radial-gradient(circle at bottom right, rgba(100,181,246,0.2) 0%, transparent 50%); /* Patrones de energía sutil */
+    z-index: -1; /* Asegura que el contenido esté por encima */
+}
+
+section:nth-of-type(even) {
+    background-color: rgba(33, 37, 41, 0.9); /* Fondo oscuro con transparencia para Solarpunk */
+    color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, var(--primary-green), var(--blockchain-blue));
+    color: var(--white);
+    padding: 1.5em 0;
+    text-align: center;
+    box-shadow: 0 4px 15px var(--shadow-medium);
+}
+
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5em;
+    margin-bottom: 0.2em;
+}
+
+header p {
+    font-size: 1.3em;
+    max-width: 800px;
+    margin: 0 auto 1.5em auto;
+    line-height: 1.4;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-yellow);
+    color: var(--text-color-dark);
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+.cta-button:hover {
+    background-color: darken(var(--accent-yellow), 10%);
+    transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section:nth-of-type(even) {
+    background-color: var(--background-dark);
+    color: var(--white);
+}
+
+section:nth-of-type(even) h2 {
+    color: var(--accent-yellow);
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8em;
+    color: var(--primary-green);
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--blockchain-blue);
+    border-radius: 2px;
+}
+
+h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8em;
+    color: var(--dark-green);
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Image Placeholders */
+
+.image-placeholder {
+    display: none; /* Ocultar el placeholder ahora que tenemos imágenes reales */
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 10px;
+    margin: 40px auto;
+    display: block;
+    box-shadow: 0 8px 25px var(--shadow-medium);
+}
+
+.section-image {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 8px;
+    margin: 30px auto;
+    display: block;
+    box-shadow: 0 5px 15px var(--shadow-light);
+}
+
+/* Resto del CSS... */
+
+/* Content specific styles */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.feature-item {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+}
+
+.feature-item h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-green);
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+
+.feature-item ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.feature-item ul li {
+    margin-bottom: 10px;
+    color: var(--text-color-dark);
+    font-size: 1em;
+}
+
+.feature-item ul li::before {
+    content: '✅';
+    margin-right: 10px;
+}
+
+/* Roadmap */
+.roadmap-item {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    margin-bottom: 25px;
+    text-align: left;
+    position: relative;
+    border-left: 5px solid var(--primary-green);
+}
+
+.roadmap-item h4 {
+    color: var(--primary-green);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.roadmap-item p {
+    font-size: 1em;
+    color: var(--text-color-dark);
+    margin-bottom: 10px;
+}
+
+.roadmap-item ul {
+    list-style: disc;
+    padding-left: 25px;
+    color: var(--text-color-light);
+}
+
+.roadmap-item ul li {
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--text-color-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 0;
+    font-size: 0.9em;
+}
+
+footer .social-links a {
+    color: var(--white);
+    margin: 0 10px;
+    font-size: 1.5em;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer .social-links a:hover {
+    color: var(--accent-yellow);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 3em;
+    }
+    h2 {
+        font-size: 2.2em;
+    }
+    .container {
+        padding: 15px;
+    }
+    section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    header p {
+        font-size: 1.1em;
+    }
+    h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    h3 {
+        font-size: 1.5em;
+    }
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+    .image-placeholder, .hero-image, .section-image {
+        height: auto; /* Ajuste para imágenes responsivas */
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 2em;
+    }
+    header p {
+        font-size: 1em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 0.95em;
+    }
+    .feature-item, .roadmap-item {
+        padding: 20px;
+    }
+    .feature-item h4, .roadmap-item h4 {
+        font-size: 1.3em;
+    }
+}
